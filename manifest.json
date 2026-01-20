@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "SAP On-the-Fly RAG Assistant",
+  "version": "1.0.0",
+  "description": "Real-time SAP documentation assistant using On-the-Fly RAG",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://*.sap.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.allorigins.win/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SAP Assistant"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.sap.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
